@@ -1,0 +1,11 @@
+body {
+    background-color: beige;
+}
+h1 {
+    color: brown;
+}
+hr {
+    width: 50%;
+    height: 100%;
+    color: black;
+}

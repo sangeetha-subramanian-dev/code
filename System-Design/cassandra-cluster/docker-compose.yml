@@ -1,0 +1,43 @@
+version : '3'
+
+services:
+  cassandra-1:
+    image: cassandra:4.1
+    container_name: cassandra-1
+    environment:
+      - CASSANDRA_CLUSTER_NAME=LocalCluster
+      - CASSANDRA_SEEDS=cassandra-1
+      - CASSANDRA_START_RPC=true
+    ports:
+      - 9042:9042
+    networks:
+      - cassandra-net
+
+  cassandra-2:
+    image: cassandra:4.1
+    container_name: cassandra-2
+    depends_on: 
+      - cassandra-1
+    environment:
+      - CASSANDRA_CLUSTER_NAME=LocalCluster
+      - CASSANDRA_SEEDS=cassandra-1
+      - CASSANDRA_START_RPC=true
+    networks:
+      - cassandra-net
+    
+  cassandra-3:
+    image: cassandra:4.1
+    container_name: cassandra-3
+    depends_on: 
+      - cassandra-1
+    environment:
+      - CASSANDRA_CLUSTER_NAME=LocalCluster
+      - CASSANDRA_SEEDS=cassandra-1
+      - CASSANDRA_START_RPC=true
+    networks:
+      - cassandra-net
+
+networks:
+  cassandra-net:
+ 
+
