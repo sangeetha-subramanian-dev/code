@@ -7,3 +7,12 @@ terraform.tfstate.backup
 *.tfstate.*
 crash.log
 *.tfvars
+*.tfvars
+*.tfstate
+*.tfstate.*
+terraform.tfstate.d/
+crash.log
+*.backup
+.terraform/.terraform
+*.tfvars
+*.tfstate
